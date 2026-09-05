@@ -19,8 +19,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* Active nav link based on current page */
-  var path = window.location.pathname.split('/').pop() || 'index.html';
+  /* Active nav link based on clean URL */
+  var path = window.location.pathname.replace(/\/$/, '').split('/').pop() || 'home';
   document.querySelectorAll('.main-nav a[data-page]').forEach(function (a) {
     if (a.getAttribute('data-page') === path) a.classList.add('active');
   });
@@ -86,20 +86,6 @@ document.addEventListener('DOMContentLoaded', function () {
       if (emptyState) emptyState.style.display = (matches === 0 && q !== '') ? '' : 'none';
     });
   }
-
-  /* Forms: contact / newsletter / volunteer — front-end only.
-     In production these post to the CMS API layer (see /admin architecture notes). */
-  document.querySelectorAll('form[data-demo-form]').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var status = form.querySelector('[data-form-status]');
-      if (status) {
-        status.textContent = form.getAttribute('data-success-message') || 'Thank you — your message has been received.';
-        status.style.display = 'block';
-      }
-      form.reset();
-    });
-  });
 
   /* Footer year */
   document.querySelectorAll('[data-year]').forEach(function (el) {
