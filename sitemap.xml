@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.yifo.org/</loc><priority>1.0</priority></url>
+  <url><loc>https://www.yifo.org/about</loc><priority>0.9</priority></url>
+  <url><loc>https://www.yifo.org/our-work</loc><priority>0.9</priority></url>
+  <url><loc>https://www.yifo.org/programs</loc><priority>0.9</priority></url>
+  <url><loc>https://www.yifo.org/projects</loc><priority>0.9</priority></url>
+  <url><loc>https://www.yifo.org/impact</loc><priority>0.8</priority></url>
+  <url><loc>https://www.yifo.org/stories</loc><priority>0.8</priority></url>
+  <url><loc>https://www.yifo.org/team</loc><priority>0.7</priority></url>
+  <url><loc>https://www.yifo.org/get-involved</loc><priority>0.8</priority></url>
+  <url><loc>https://www.yifo.org/partnerships</loc><priority>0.8</priority></url>
+  <url><loc>https://www.yifo.org/resources</loc><priority>0.7</priority></url>
+  <url><loc>https://www.yifo.org/contact</loc><priority>0.7</priority></url>
+  <url><loc>https://www.yifo.org/privacy</loc><priority>0.3</priority></url>
+  <url><loc>https://www.yifo.org/terms</loc><priority>0.3</priority></url>
+</urlset>

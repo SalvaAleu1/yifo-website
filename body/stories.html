@@ -1,0 +1,84 @@
+<main id="main">
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Stories</div>
+      <h1>Stories &amp; News</h1>
+      <p>Field notes, organizational news, and updates from YIFO's programs and projects.</p>
+    </div>
+  </div>
+
+  <section class="section reveal">
+    <div class="container">
+      <div class="section-head-row">
+        <div class="filter-bar" data-filter-group=".story-card" role="group" aria-label="Filter stories by category" style="margin-bottom:0;">
+          <button class="filter-chip is-active" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-chip" data-filter="agriculture" aria-pressed="false">Agriculture</button>
+          <button class="filter-chip" data-filter="climate" aria-pressed="false">Climate</button>
+          <button class="filter-chip" data-filter="youth" aria-pressed="false">Youth</button>
+          <button class="filter-chip" data-filter="innovation" aria-pressed="false">Innovation</button>
+          <button class="filter-chip" data-filter="entrepreneurship" aria-pressed="false">Entrepreneurship</button>
+          <button class="filter-chip" data-filter="community" aria-pressed="false">Community</button>
+          <button class="filter-chip" data-filter="organization" aria-pressed="false">Organization News</button>
+          <button class="filter-chip" data-filter="opportunities" aria-pressed="false">Opportunities</button>
+          <button class="filter-chip" data-filter="events" aria-pressed="false">Events</button>
+        </div>
+        <div class="search-box" role="search">
+          <label for="story-search" style="position:absolute;left:-9999px;">Search stories</label>
+          <input id="story-search" type="text" placeholder="Search stories…">
+        </div>
+      </div>
+
+      <div class="card-grid mt-lg">
+        <article class="story-card" data-cats="organization">
+          <div class="story-media ph">Featured image</div>
+          <div class="story-cat">Organization News</div>
+          <h3>YIFO's story hub is growing</h3>
+          <p style="color:var(--ink-soft);font-size:14.5px;">Real stories from young farmers, communities, and partners will be published here as programs launch.</p>
+          <p class="meta">Content coming soon</p>
+        </article>
+        <article class="story-card" data-cats="opportunities">
+          <div class="story-media ph warm">Featured image</div>
+          <div class="story-cat">Opportunities</div>
+          <h3>Follow Youth Opportunities updates</h3>
+          <p style="color:var(--ink-soft);font-size:14.5px;">Scholarship, internship, and fellowship announcements shared through Youth Opportunities.</p>
+          <p class="meta">Content coming soon</p>
+        </article>
+        <article class="story-card" data-cats="agriculture climate">
+          <div class="story-media ph">Featured image</div>
+          <div class="story-cat">Agriculture</div>
+          <h3>Field notes and program updates</h3>
+          <p style="color:var(--ink-soft);font-size:14.5px;">As programs launch, field notes and lessons learned will be published here.</p>
+          <p class="meta">Content coming soon</p>
+        </article>
+        <article class="story-card" data-cats="youth entrepreneurship">
+          <div class="story-media ph warm">Featured image</div>
+          <div class="story-cat">Youth</div>
+          <h3>Meet YIFO's young innovators</h3>
+          <p style="color:var(--ink-soft);font-size:14.5px;">Profiles of young farmers and entrepreneurs will be added as they are documented.</p>
+          <p class="meta">Content coming soon</p>
+        </article>
+        <article class="story-card" data-cats="innovation">
+          <div class="story-media ph">Featured image</div>
+          <div class="story-cat">Innovation</div>
+          <h3>Innovation in the field</h3>
+          <p style="color:var(--ink-soft);font-size:14.5px;">Stories of practical, locally relevant agricultural innovation.</p>
+          <p class="meta">Content coming soon</p>
+        </article>
+        <article class="story-card" data-cats="events">
+          <div class="story-media ph warm">Featured image</div>
+          <div class="story-cat">Events</div>
+          <h3>Upcoming community events</h3>
+          <p style="color:var(--ink-soft);font-size:14.5px;">Event recaps and announcements will be published here.</p>
+          <p class="meta">Content coming soon</p>
+        </article>
+      </div>
+
+      <div class="empty-state" data-empty-state-target style="display:none;">
+        <h3>No stories in this category yet</h3>
+        <p>Try a different filter or check back soon.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
