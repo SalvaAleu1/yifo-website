@@ -7,6 +7,19 @@
     { "source": "/index.html", "destination": "/home", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/home", "destination": "/home.html" }
+    { "source": "/home", "destination": "/home.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/our-work", "destination": "/our-work.html" },
+    { "source": "/programs", "destination": "/programs.html" },
+    { "source": "/projects", "destination": "/projects.html" },
+    { "source": "/impact", "destination": "/impact.html" },
+    { "source": "/stories", "destination": "/stories.html" },
+    { "source": "/team", "destination": "/team.html" },
+    { "source": "/get-involved", "destination": "/get-involved.html" },
+    { "source": "/partnerships", "destination": "/partnerships.html" },
+    { "source": "/resources", "destination": "/resources.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/terms.html" }
   ]
 }
