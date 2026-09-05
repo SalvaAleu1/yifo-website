@@ -59,11 +59,9 @@ the `<img>`/`.ph` blocks referenced in each page.
    This runs `npx serve` and prints a local URL (e.g. `http://localhost:5000`).
    Requires Node.js; if you don't have Node, `python3 -m http.server 5000`
    works identically since this is a plain static site.
-4. **Deploying for real:** because there's no build step, you can drag this
-   folder straight into Netlify, Vercel (static), GitHub Pages, or any static
-   host. Point the custom domain at `yifo.org` and update the `<link
-   rel="canonical">`/Open Graph URLs in each page's `<head>` (currently set to
-   `https://www.yifo.org`) if the final domain differs.
+4. **Deploying for real:** the production website is `https://yifoss.org`. Point
+   the custom domain at `yifoss.org` and keep the canonical/Open Graph URLs on
+   `https://yifoss.org`.
 
 ## Editing content
 
