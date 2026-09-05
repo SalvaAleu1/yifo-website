@@ -1,9 +1,10 @@
 {
   "name": "yifo-website",
   "version": "1.0.0",
-  "description": "Young Innovative Farmers Organization (YIFO) — static, production-ready marketing website.",
+  "description": "Young Innovative Farmers Organization (YIFO) — static production website.",
   "private": true,
   "scripts": {
+    "build": "bash build.sh",
     "start": "npx --yes serve . -l 5000",
     "serve": "npx --yes serve . -l 5000"
   }
