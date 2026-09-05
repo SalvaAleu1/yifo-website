@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Rebuilds every top-level *.html page from partials/head.html + partials/header.html
-# + body/<page>.html + partials/footer.html. Run this after editing anything in
-# partials/ or body/ so the change appears on every generated page.
+# + body/<page>.html + partials/footer.html.
 set -e
 cd "$(dirname "$0")"
 
@@ -12,7 +11,11 @@ assemble() {
   echo "built $page.html"
 }
 
-assemble "index" "YIFO — Young Innovative Farmers Organization" "Youth-led organization advancing climate-smart agriculture, innovation, and community development." "/"
+# Home is served publicly at /home. Keep index.html as a compatibility target;
+# Vercel redirects /index.html to /home.
+assemble "index" "YIFO — Young Innovative Farmers Organization" "Youth-led organization advancing climate-smart agriculture, innovation, and community development." "/home"
+cp index.html home.html
+
 assemble "about" "About YIFO — Mission, Vision and Values" "Learn about Young Innovative Farmers Organization: our mission, vision, values, and approach to youth-led agricultural development." "/about"
 assemble "our-work" "Our Work — YIFO" "How YIFO's thematic areas, programs, and projects connect youth, agriculture, innovation, and climate resilience." "/our-work"
 assemble "programs" "Programs — YIFO" "Explore YIFO's core program areas: youth in agriculture, climate-smart agriculture, innovation, entrepreneurship, environment, and community resilience." "/programs"
@@ -28,4 +31,4 @@ assemble "privacy" "Privacy Policy — YIFO" "How Young Innovative Farmers Organ
 assemble "terms" "Terms of Website Use — YIFO" "Terms that apply to your use of the Young Innovative Farmers Organization website." "/terms"
 assemble "404" "Page Not Found — YIFO" "The page you are looking for could not be found." "/404"
 
-echo "Done. Open index.html with Live Server, or run: npm start"
+echo "Done."
