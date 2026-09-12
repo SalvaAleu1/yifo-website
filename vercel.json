@@ -4,10 +4,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": ".",
   "redirects": [
-    { "source": "/index.html", "destination": "/home", "permanent": true }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/home.html", "destination": "/", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/home", "destination": "/home.html" },
     { "source": "/about", "destination": "/about.html" },
     { "source": "/our-work", "destination": "/our-work.html" },
     { "source": "/programs", "destination": "/programs.html" },
