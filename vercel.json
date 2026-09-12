@@ -6,7 +6,20 @@
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/home.html", "destination": "/", "permanent": true }
+    { "source": "/home.html", "destination": "/", "permanent": true },
+    { "source": "/about.html", "destination": "/about", "permanent": true },
+    { "source": "/our-work.html", "destination": "/our-work", "permanent": true },
+    { "source": "/programs.html", "destination": "/programs", "permanent": true },
+    { "source": "/projects.html", "destination": "/projects", "permanent": true },
+    { "source": "/impact.html", "destination": "/impact", "permanent": true },
+    { "source": "/stories.html", "destination": "/stories", "permanent": true },
+    { "source": "/team.html", "destination": "/team", "permanent": true },
+    { "source": "/get-involved.html", "destination": "/get-involved", "permanent": true },
+    { "source": "/partnerships.html", "destination": "/partnerships", "permanent": true },
+    { "source": "/resources.html", "destination": "/resources", "permanent": true },
+    { "source": "/contact.html", "destination": "/contact", "permanent": true },
+    { "source": "/privacy.html", "destination": "/privacy", "permanent": true },
+    { "source": "/terms.html", "destination": "/terms", "permanent": true }
   ],
   "rewrites": [
     { "source": "/about", "destination": "/about.html" },
