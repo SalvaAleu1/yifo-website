@@ -11,22 +11,22 @@ assemble() {
   echo "built $page.html"
 }
 
-# Home is served publicly at /home. Keep index.html as a compatibility target;
-# Vercel redirects /index.html to /home.
-assemble "index" "YIFO — Young Innovative Farmers Organization" "Youth-led organization advancing climate-smart agriculture, innovation, and community development." "/home"
+# The canonical homepage is the domain root. home.html remains as a compatibility
+# build artifact, while Vercel redirects /home and /index.html to /.
+assemble "index" "YIFO — Young Innovative Farmers Organization" "Young Innovative Farmers Organization (YIFO) is a youth-led organization in South Sudan advancing climate-smart agriculture, innovation, sustainable livelihoods, youth empowerment, and community development." "/"
 cp index.html home.html
 
-assemble "about" "About YIFO — Mission, Vision and Values" "Learn about Young Innovative Farmers Organization: our mission, vision, values, and approach to youth-led agricultural development." "/about"
-assemble "our-work" "Our Work — YIFO" "How YIFO's thematic areas, programs, and projects connect youth, agriculture, innovation, and climate resilience." "/our-work"
-assemble "programs" "Programs — YIFO" "Explore YIFO's core program areas: youth in agriculture, climate-smart agriculture, innovation, entrepreneurship, environment, and community resilience." "/programs"
-assemble "projects" "Projects — YIFO" "See YIFO's active and planned projects, including the Youth Opportunities initiative." "/projects"
-assemble "impact" "Impact — YIFO" "How YIFO measures impact honestly, with verified figures and real stories only." "/impact"
-assemble "stories" "Stories and News — YIFO" "Field notes, organization news, and updates from YIFO programs and projects." "/stories"
+assemble "about" "About YIFO — Mission, Vision and Values" "Learn about Young Innovative Farmers Organization: our mission, vision, values, and approach to youth-led agricultural development in South Sudan." "/about"
+assemble "our-work" "Our Work — YIFO" "Explore how YIFO connects youth empowerment, agriculture, innovation, climate resilience, livelihoods, and community development." "/our-work"
+assemble "programs" "Programs — YIFO" "Explore YIFO's core program areas: youth empowerment, climate-smart agriculture, innovation, entrepreneurship, environment, and community resilience." "/programs"
+assemble "projects" "Projects — YIFO" "Explore YIFO projects and initiatives, including Youth Opportunities and climate and environment programming in South Sudan." "/projects"
+assemble "impact" "Impact — YIFO" "See how YIFO measures results through verified data, participant feedback, community voices, learning, and transparent reporting." "/impact"
+assemble "stories" "Stories and News — YIFO" "Read field stories, organization news, and updates from YIFO programs, projects, and community activities." "/stories"
 assemble "team" "Leadership and Team — YIFO" "Meet YIFO's Board of Directors, Executive Leadership, and organizational structure." "/team"
 assemble "get-involved" "Get Involved — YIFO" "Volunteer, partner, support, or share your expertise with Young Innovative Farmers Organization." "/get-involved"
-assemble "partnerships" "Partnerships — YIFO" "YIFO seeks partnerships with governments, NGOs, UN agencies, foundations, universities, and the private sector." "/partnerships"
-assemble "resources" "Resources — YIFO" "Reports, publications, training materials, and organizational documents from YIFO." "/resources"
-assemble "contact" "Contact — YIFO" "Get in touch with Young Innovative Farmers Organization." "/contact"
+assemble "partnerships" "Partnerships — YIFO" "YIFO welcomes partnerships with governments, NGOs, UN agencies, foundations, universities, communities, and the private sector." "/partnerships"
+assemble "resources" "Resources — YIFO" "Access reports, publications, training materials, policies, and organizational documents from YIFO." "/resources"
+assemble "contact" "Contact — YIFO" "Contact Young Innovative Farmers Organization (YIFO) in Juba, South Sudan." "/contact"
 assemble "privacy" "Privacy Policy — YIFO" "How Young Innovative Farmers Organization collects, uses, and protects information submitted through this website." "/privacy"
 assemble "terms" "Terms of Website Use — YIFO" "Terms that apply to your use of the Young Innovative Farmers Organization website." "/terms"
 assemble "404" "Page Not Found — YIFO" "The page you are looking for could not be found." "/404"
