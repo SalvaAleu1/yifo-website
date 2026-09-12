@@ -1,22 +1,55 @@
 // YIFO — shared front-end behavior (no build step required)
 document.addEventListener('DOMContentLoaded', function () {
 
-  /* Mobile nav toggle */
+  var root = document.documentElement;
+  var header = document.querySelector('.site-header');
+
+  /* Keep responsive navigation aligned to the real sticky-header height. */
+  function syncHeaderHeight() {
+    if (!header) return;
+    root.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+  }
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight, { passive: true });
+
+  /* Mobile / tablet nav toggle */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.main-nav');
+
+  function closeNav() {
+    if (!toggle || !nav) return;
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('nav-open');
+  }
+
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      document.body.style.overflow = open ? 'hidden' : '';
+      document.body.classList.toggle('nav-open', open);
     });
+
     nav.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      });
+      a.addEventListener('click', closeNav);
     });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        closeNav();
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!nav.classList.contains('open')) return;
+      if (nav.contains(event.target) || toggle.contains(event.target)) return;
+      closeNav();
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1100) closeNav();
+    }, { passive: true });
   }
 
   /* Active nav link based on clean URL */
@@ -71,19 +104,40 @@ document.addEventListener('DOMContentLoaded', function () {
   if (searchForm) {
     searchForm.addEventListener('submit', function (e) { e.preventDefault(); });
     var input = searchForm.querySelector('input');
-    var resultsWrap = document.querySelector('[data-search-results]');
     var emptyState = document.querySelector('[data-search-empty]');
     var cards = document.querySelectorAll('[data-search-index]');
-    input.addEventListener('input', function () {
-      var q = input.value.trim().toLowerCase();
-      var matches = 0;
-      cards.forEach(function (card) {
-        var hay = card.getAttribute('data-search-index').toLowerCase();
-        var show = q === '' || hay.indexOf(q) !== -1;
-        card.style.display = show ? '' : 'none';
-        if (show) matches++;
+    if (input) {
+      input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        var matches = 0;
+        cards.forEach(function (card) {
+          var hay = card.getAttribute('data-search-index').toLowerCase();
+          var show = q === '' || hay.indexOf(q) !== -1;
+          card.style.display = show ? '' : 'none';
+          if (show) matches++;
+        });
+        if (emptyState) emptyState.style.display = (matches === 0 && q !== '') ? '' : 'none';
       });
-      if (emptyState) emptyState.style.display = (matches === 0 && q !== '') ? '' : 'none';
+    }
+  }
+
+  /* Accessible back-to-top control */
+  var backToTop = document.querySelector('[data-back-to-top]');
+  if (backToTop) {
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function updateBackToTop() {
+      var visible = window.scrollY > 520;
+      backToTop.classList.toggle('is-visible', visible);
+      backToTop.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      backToTop.tabIndex = visible ? 0 : -1;
+    }
+
+    updateBackToTop();
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
   }
 
