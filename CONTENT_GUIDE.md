@@ -1,58 +1,75 @@
-# YIFO Static Content Workflow
+# How to update the YIFO website
 
-This website intentionally remains a static website until YIFO has funding for a database and content-management system.
+You can do all of this in a web browser on github.com. When a change is saved to the `main` branch, the live site updates by itself in about a minute.
 
-## Important rule
+## Post an activity
 
-**Never edit the generated top-level HTML pages directly.**
+**1. Upload the photos** (skip this if there are none)
 
-The editable source pages are in `body/`, shared layout files are in `partials/`, styles are in `css/`, JavaScript is in `js/`, and images are in `assets/images/`.
+1. Open the folder `content/photos`.
+2. Choose **Add file**, then **Upload files**, and pick your photos (JPG or PNG).
+3. Choose **Commit changes**.
 
-The deployment build runs `npm run build`, which executes `build.sh` and regenerates the top-level pages.
+Photos straight from a phone are fine. The site makes them smaller and removes hidden data such as the GPS position. The original photos stay in this repository, so do not upload anything here that must stay private.
 
-## Adding a new program
+**2. Write the update**
 
-1. Add or update the program in `body/programs.html`.
-2. Use only confirmed YIFO information.
-3. Add the relevant category in `data-cats` when necessary: `youth`, `climate`, `innovation`, `livelihoods`, `environment`, or `community`.
-4. Add a suitable image under `assets/images/`.
-5. Use an informative `alt` description.
-6. If the program is featured on the homepage, update `body/index.html` as well.
-7. If the program has a specific project, update `body/projects.html`.
-8. Run `npm run build` before deployment.
+1. Open `content/activities/_template.md` and copy all of its text.
+2. Go back to `content/activities`. Choose **Add file**, then **Create new file**.
+3. Name the file with the date and a few words: `2026-12-22-farmer-training-juba.md`
+4. Paste the text, replace it with your own, and choose **Commit changes**.
 
-## Adding news or a story
+The update then appears on the Activities page, on the homepage (latest three) and on its project's page.
 
-1. Add the story card to `body/stories.html`.
-2. Include its category, headline, summary, image, and date/status when available.
-3. Use a real YIFO image when one exists; otherwise use the appropriate temporary agriculture or youth illustration already stored in `assets/images/`.
-4. Do not invent dates, beneficiaries, results, partnerships, funding, locations, or statistics.
-5. If the story should appear on the homepage, update the latest-stories section in `body/index.html`.
-6. Run `npm run build` before deployment.
+### The details at the top of the file
 
-## Images
+| Line | What to write | Needed? |
+|---|---|---|
+| `title` | A short, clear title | Yes |
+| `date` | The day it happened, as `2026-12-22` | Yes |
+| `location` | Town or payam, county, state | Yes |
+| `summary` | One sentence saying what happened | Yes |
+| `project` | `youth-opportunities` or `climate-environment-awareness`. Leave empty for general YIFO activities | No |
+| `participants` | Who took part | No |
+| `cover` | The file name of the main photo | No |
+| `cover_description` | What the photo shows, for people who cannot see it | With `cover` |
+| `author` | Who wrote it | No |
+| `draft` | `yes` keeps it off the website | No |
 
-Temporary editorial illustrations currently available:
+Remove any line you do not need.
 
-- `assets/images/farmer-placeholder.svg` — agriculture, farming, climate, environment, and farmer-related sections.
-- `assets/images/youth-placeholder.svg` — youth, leadership, opportunities, training, and youth-development sections.
+### Formatting the text
 
-These are temporary visual assets. They should be replaced with YIFO's own photographs when suitable photographs become available.
+- Leave an empty line between paragraphs.
+- `## Heading` makes a heading. `- item` makes a list. `**word**` makes bold text.
+- `[YIFO](https://yifoss.org)` makes a link.
+- `![What the photo shows](photo-name.jpg)` adds a photo. Put several on lines next to each other to make a gallery.
 
-## Accuracy standard
+## Post a story or news
 
-Do not publish:
+The same steps, in the folder `content/stories`. `location` is optional there.
 
-- invented impact statistics;
-- unconfirmed partners;
-- unconfirmed project status;
-- fake staff or board members;
-- fictional beneficiary stories;
-- placeholder phrases such as "coming soon" or "to be confirmed" on public content;
-- claims that forms, subscriptions, or submissions are stored when no backend exists.
+## If the site does not update
 
-When a project is proposed but not funded or implemented, say so clearly.
+A mistake in a file stops the update, and the live site stays as it was. Open the latest deployment in Vercel: the message names the file and says what to fix. The usual causes are a photo name spelled differently (capital letters count) or a date in the wrong form.
 
-## Future CMS migration
+## Change a page
 
-The static content structure is deliberately kept simple so it can later be migrated to a database/CMS. When funding is available, the future system can replace the HTML editing workflow with authenticated staff accounts, database-backed programs/news/projects, image storage, approvals, and an admin dashboard without changing the public information architecture unnecessarily.
+| To change | Edit |
+|---|---|
+| The text of a page | `body/`, for example `body/about.html` |
+| A page's heading, introduction or search description | The `PAGES` list in `build.mjs` |
+| Menu and footer | `partials/header.html`, `partials/footer.html` |
+| Colors and layout | `css/style.css` |
+| Team photos | `assets/images/team/` (720 × 900 pixels) |
+
+To add a project: create its page in `body/projects/`, add it to `PROJECTS` and `PAGES` in `build.mjs`, and add a card in `body/projects.html`.
+
+The drawings in `assets/images/scenes/` stand in until YIFO has its own photographs.
+
+## Before you publish
+
+- Get permission before showing someone's face, name or words. For children, get it from a parent or guardian.
+- Publish a number only if you have the record behind it.
+- Say clearly when something is planned and not yet done or funded.
+- Name a partner only after the partnership is confirmed.

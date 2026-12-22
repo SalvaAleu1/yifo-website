@@ -1,11 +1,14 @@
 {
   "name": "yifo-website",
-  "version": "1.0.0",
-  "description": "Young Innovative Farmers Organization (YIFO) — static production website.",
+  "version": "2.0.0",
+  "description": "Young Innovative Farmers Organization (YIFO) website.",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "bash build.sh",
-    "start": "npx --yes serve . -l 5000",
-    "serve": "npx --yes serve . -l 5000"
+    "build": "node build.mjs",
+    "start": "npm run build && npx --yes serve dist -l 5000"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
   }
 }

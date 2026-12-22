@@ -1,148 +1,80 @@
-// YIFO — shared front-end behavior (no build step required)
-document.addEventListener('DOMContentLoaded', function () {
+// YIFO: menu, activity filters and the contact form.
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  var root = document.documentElement;
-  var header = document.querySelector('.site-header');
-
-  /* Keep responsive navigation aligned to the real sticky-header height. */
-  function syncHeaderHeight() {
-    if (!header) return;
-    root.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+  /* Menu */
+  var toggle = $('.nav-toggle'), nav = $('.main-nav'), subs = $$('.has-sub > button');
+  function closeSubs(except) { subs.forEach(function (b) { if (b !== except) b.setAttribute('aria-expanded', 'false'); }); }
+  function setMenu(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+    document.body.classList.toggle('nav-open', open);
   }
-  syncHeaderHeight();
-  window.addEventListener('resize', syncHeaderHeight, { passive: true });
-
-  /* Mobile / tablet nav toggle */
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.querySelector('.main-nav');
-
-  function closeNav() {
-    if (!toggle || !nav) return;
-    nav.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('nav-open');
-  }
-
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      document.body.classList.toggle('nav-open', open);
-    });
-
-    nav.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', closeNav);
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && nav.classList.contains('open')) {
-        closeNav();
-        toggle.focus();
-      }
-    });
-
-    document.addEventListener('click', function (event) {
-      if (!nav.classList.contains('open')) return;
-      if (nav.contains(event.target) || toggle.contains(event.target)) return;
-      closeNav();
-    });
-
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 1100) closeNav();
-    }, { passive: true });
-  }
-
-  /* Active nav link based on clean URL */
-  var path = window.location.pathname.replace(/\/$/, '').split('/').pop() || 'home';
-  document.querySelectorAll('.main-nav a[data-page]').forEach(function (a) {
-    if (a.getAttribute('data-page') === path) a.classList.add('active');
-  });
-
-  /* Scroll reveal */
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && revealEls.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
-  }
-
-  /* Generic filter chips (Programs / Projects / Stories / Resources) */
-  document.querySelectorAll('[data-filter-group]').forEach(function (group) {
-    var chips = group.querySelectorAll('.filter-chip');
-    var targetSelector = group.getAttribute('data-filter-group');
-    var items = document.querySelectorAll(targetSelector);
-    var emptyState = document.querySelector(group.getAttribute('data-empty-state') || '[data-empty-state-target]');
-
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        chips.forEach(function (c) { c.classList.remove('is-active'); c.setAttribute('aria-pressed', 'false'); });
-        chip.classList.add('is-active');
-        chip.setAttribute('aria-pressed', 'true');
-        var value = chip.getAttribute('data-filter');
-        var visibleCount = 0;
-        items.forEach(function (item) {
-          var cats = (item.getAttribute('data-cats') || '').split(',');
-          var show = value === 'all' || cats.indexOf(value) !== -1;
-          item.style.display = show ? '' : 'none';
-          if (show) visibleCount++;
-        });
-        if (emptyState) emptyState.style.display = visibleCount === 0 ? '' : 'none';
-      });
+  toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
+  subs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') === 'true';
+      closeSubs(b);
+      b.setAttribute('aria-expanded', String(!open));
     });
   });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.has-sub')) closeSubs(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var openSub = subs.filter(function (b) { return b.getAttribute('aria-expanded') === 'true'; })[0];
+    if (openSub) { closeSubs(); openSub.focus(); }
+    else if (nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
+  });
+  nav.addEventListener('focusout', function (e) { if (e.relatedTarget && !nav.contains(e.relatedTarget)) closeSubs(); });
+  window.matchMedia('(min-width:1025px)').addEventListener('change', function () { setMenu(false); closeSubs(); });
 
-  /* Site search (client-side, searches data-search-index text on visible cards) */
-  var searchForm = document.querySelector('[data-site-search]');
-  if (searchForm) {
-    searchForm.addEventListener('submit', function (e) { e.preventDefault(); });
-    var input = searchForm.querySelector('input');
-    var emptyState = document.querySelector('[data-search-empty]');
-    var cards = document.querySelectorAll('[data-search-index]');
-    if (input) {
-      input.addEventListener('input', function () {
-        var q = input.value.trim().toLowerCase();
-        var matches = 0;
-        cards.forEach(function (card) {
-          var hay = card.getAttribute('data-search-index').toLowerCase();
-          var show = q === '' || hay.indexOf(q) !== -1;
-          card.style.display = show ? '' : 'none';
-          if (show) matches++;
-        });
-        if (emptyState) emptyState.style.display = (matches === 0 && q !== '') ? '' : 'none';
+  /* Activities: filter by project, 12 at a time */
+  var log = $('[data-log]');
+  if (log) {
+    var items = $$('.log-item', log), more = $('[data-more]'), count = $('[data-count]'), filters = $('[data-filters]');
+    var STEP = 12, shown = STEP, current = 'all';
+    var draw = function () {
+      var match = items.filter(function (i) { return current === 'all' || i.dataset.project === current; });
+      items.forEach(function (i) { i.hidden = true; });
+      match.slice(0, shown).forEach(function (i) { i.hidden = false; });
+      more.hidden = match.length <= shown;
+      count.textContent = 'Showing ' + Math.min(shown, match.length) + ' of ' + match.length + (match.length === 1 ? ' activity' : ' activities');
+    };
+    var pick = function (value) {
+      current = value; shown = STEP;
+      $$('button', filters).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === value)); });
+      draw();
+    };
+    more.addEventListener('click', function () {
+      var from = items.filter(function (i) { return !i.hidden; }).length;
+      shown += STEP; draw();
+      var next = items.filter(function (i) { return !i.hidden; })[from];
+      if (next) $('a', next).focus();
+    });
+    if (filters) {
+      filters.hidden = false;
+      filters.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        pick(b.dataset.filter);
+        history.replaceState(null, '', b.dataset.filter === 'all' ? location.pathname : '?project=' + b.dataset.filter);
       });
-    }
+      var wanted = new URLSearchParams(location.search).get('project');
+      if (wanted && $$('button', filters).some(function (b) { return b.dataset.filter === wanted; })) pick(wanted); else draw();
+    } else draw();
   }
 
-  /* Accessible back-to-top control */
-  var backToTop = document.querySelector('[data-back-to-top]');
-  if (backToTop) {
-    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function updateBackToTop() {
-      var visible = window.scrollY > 520;
-      backToTop.classList.toggle('is-visible', visible);
-      backToTop.setAttribute('aria-hidden', visible ? 'false' : 'true');
-      backToTop.tabIndex = visible ? 0 : -1;
-    }
-
-    updateBackToTop();
-    window.addEventListener('scroll', updateBackToTop, { passive: true });
-
-    backToTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+  /* Contact form: writes the message in the visitor's own email app */
+  var form = $('[data-mail-form]');
+  if (form) {
+    var topic = new URLSearchParams(location.search).get('topic'), select = form.elements.topic;
+    if (topic) $$('option', select).forEach(function (o) { if (o.dataset.topic === topic) select.value = o.value; });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = form.elements;
+      var body = f.message.value + '\n\n' + f.name.value + (f.organization.value ? '\n' + f.organization.value : '');
+      location.href = 'mailto:info@yifoss.org?subject=' + encodeURIComponent(f.topic.value + ': message from ' + f.name.value) + '&body=' + encodeURIComponent(body);
+      $('[data-mail-note]').hidden = false;
     });
   }
-
-  /* Footer year */
-  document.querySelectorAll('[data-year]').forEach(function (el) {
-    el.textContent = new Date().getFullYear();
-  });
-});
+})();

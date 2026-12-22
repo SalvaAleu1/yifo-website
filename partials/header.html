@@ -1,26 +1,22 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a href="/" class="logo" aria-label="YIFO home">
-      <img src="/assets/images/logo.jpg" alt="Young Innovative Farmers Organization (YIFO)" class="logo-image" style="height:48px;width:auto;max-width:220px;object-fit:contain;">
+    <a href="/" class="logo">
+      <img src="/assets/images/emblem.png" alt="" width="52" height="52">
+      <span class="logo-text"><strong>YIFO</strong><span>Young Innovative Farmers Organization</span></span>
     </a>
-    <nav class="main-nav" id="main-nav" aria-label="Primary">
-      <a href="/" data-page="home">Home</a>
-      <a href="/about" data-page="about">About</a>
-      <a href="/our-work" data-page="our-work">Our Work</a>
-      <a href="/programs" data-page="programs">Programs</a>
-      <a href="/projects" data-page="projects">Projects</a>
-      <a href="/impact" data-page="impact">Impact</a>
-      <a href="/stories" data-page="stories">Stories</a>
-      <a href="/get-involved" data-page="get-involved">Get Involved</a>
-      <a href="/resources" data-page="resources">Resources</a>
-      <a href="/contact" data-page="contact">Contact</a>
-      <div class="header-cta only-mobile"><a class="btn btn-primary btn-sm" href="/get-involved">Partner With Us</a></div>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav"><span class="nav-toggle-icon" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li class="has-sub" data-nav="about"><button type="button" aria-expanded="false" aria-controls="sub-about">About</button>
+          <ul id="sub-about"><li><a href="/about">About YIFO</a></li><li><a href="/team">Leadership and team</a></li><li><a href="/partnerships">Partnerships</a></li></ul></li>
+        <li class="has-sub" data-nav="our-work"><button type="button" aria-expanded="false" aria-controls="sub-work">Our work</button>
+          <ul id="sub-work"><li><a href="/our-work">Overview</a></li><li><a href="/programs">Program areas</a></li><li><a href="/projects">Projects</a></li><li><a href="/impact">Impact</a></li></ul></li>
+        <li data-nav="activities"><a href="/activities">Activities</a></li>
+        <li data-nav="stories"><a href="/stories">Stories</a></li>
+        <li data-nav="resources"><a href="/resources">Resources</a></li>
+        <li data-nav="contact"><a href="/contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-gold btn-small" href="/get-involved">Get involved</a>
     </nav>
-    <div class="header-cta">
-      <a class="btn btn-outline-dark btn-sm" href="/get-involved">Partner With Us</a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
   </div>
 </header>
