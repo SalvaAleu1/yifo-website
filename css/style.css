@@ -221,10 +221,6 @@ main:focus{outline:none}
 .filters button{min-height:44px;padding:8px 18px;border:1.5px solid var(--line);border-radius:6px;background:#fff;font-weight:500;cursor:pointer}
 .filters button:hover{border-color:var(--field)}
 .filters button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
-.empty{padding:clamp(26px,4vw,44px);border-left:4px solid var(--sun);background:var(--husk);border-radius:0 var(--radius) var(--radius) 0}
-.alt .empty{background:#fff}
-.empty p{max-width:60ch;margin-top:10px;color:var(--ink-soft)}
-.empty .link{margin-top:14px}
 
 /* Activity and story pages */
 .post-head{padding-block:clamp(32px,5vw,64px) clamp(24px,3vw,40px)}
@@ -275,7 +271,6 @@ main:focus{outline:none}
 .form label span{font-weight:400;color:var(--ink-soft)}
 .form input,.form select,.form textarea{width:100%;min-height:50px;padding:11px 14px;border:1.5px solid #8C8878;border-radius:6px;background:#fff;color:var(--soil);font:400 1.0625rem/1.4 var(--body)}
 .form textarea{min-height:150px;resize:vertical}
-.form-note{font-size:.98rem;color:var(--ink-soft)}
 .form .btn{justify-self:start}
 @media (max-width:640px){.form .btn,.actions .btn{width:100%}}
 

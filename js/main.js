@@ -73,8 +73,7 @@
       e.preventDefault();
       var f = form.elements;
       var body = f.message.value + '\n\n' + f.name.value + (f.organization.value ? '\n' + f.organization.value : '');
-      location.href = 'mailto:info@yifoss.org?subject=' + encodeURIComponent(f.topic.value + ': message from ' + f.name.value) + '&body=' + encodeURIComponent(body);
-      $('[data-mail-note]').hidden = false;
+      location.href = 'mailto:info@yifoss.org?subject=' + encodeURIComponent(f.topic.value + ': ' + f.name.value) + '&body=' + encodeURIComponent(body);
     });
   }
 })();

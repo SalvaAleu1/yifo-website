@@ -23,46 +23,46 @@ const PAGES = [
   { file: 'index', url: '/', nav: 'home', priority: '1.0', title: 'YIFO | Young Innovative Farmers Organization',
     desc: 'YIFO is a youth-led organization in South Sudan working on climate-smart agriculture, livelihoods, innovation and opportunities for young people.' },
   { file: 'about', nav: 'about', h1: 'About YIFO', scene: 'field-rows',
-    intro: 'We are young South Sudanese who believe farming can be a future, and that young people should help lead it.',
-    title: 'About YIFO: mission, vision and values', desc: 'Who YIFO is, why we started, and the mission, vision and values behind our work with young people and farmers in South Sudan.' },
+    intro: 'Youth-led agricultural transformation for resilient livelihoods and thriving communities.',
+    title: 'About YIFO: mission, vision and values', desc: "YIFO is a youth-led development organization in South Sudan. Our mission, vision, values and approach." },
   { file: 'team', nav: 'about', h1: 'Leadership and team', scene: 'community',
-    intro: 'The people who govern YIFO and run it from day to day.',
-    title: 'Leadership and team | YIFO', desc: "Meet YIFO's Board of Directors and Executive Director, and see how the organization is structured." },
+    intro: '',
+    title: 'Leadership and team | YIFO', desc: "YIFO's Board of Directors, Executive Director and governance structure." },
   { file: 'partnerships', nav: 'about', h1: 'Partner with YIFO', scene: 'land-water',
-    intro: 'We know the young people and communities we work with. Partners bring funding, expertise and reach. The work needs both.',
-    title: 'Partnerships | YIFO', desc: 'How governments, NGOs, UN agencies, foundations, universities and companies can work with YIFO in South Sudan.' },
+    intro: 'Collective action for youth, agriculture and climate resilience.',
+    title: 'Partnerships | YIFO', desc: "Partner with YIFO to advance youth empowerment, agriculture and climate resilience in South Sudan." },
   { file: 'our-work', nav: 'our-work', h1: 'Our work', scene: 'seedling',
-    intro: 'Six program areas, the projects that grow out of them, and the activities that happen week by week.',
-    title: 'Our work | YIFO', desc: "How YIFO's program areas, projects and field activities fit together, and the approach we follow with communities." },
+    intro: 'Youth-led agriculture, stronger livelihoods and climate resilience.',
+    title: 'Our work | YIFO', desc: "YIFO's program areas and approach to youth-led agricultural and community development in South Sudan." },
   { file: 'programs', nav: 'our-work', h1: 'Program areas', scene: 'field-rows',
-    intro: 'The six areas we focus on. Every YIFO project belongs to at least one of them.',
+    intro: '',
     title: 'Program areas | YIFO', desc: "YIFO's program areas: youth empowerment, climate-smart agriculture, innovation, livelihoods, natural resources and community development." },
   { file: 'projects', nav: 'our-work', h1: 'Projects', scene: 'learning',
-    intro: 'What we are running now, and what we are preparing with communities and partners.',
+    intro: '',
     title: 'Projects | YIFO', desc: 'YIFO projects in South Sudan: Youth Opportunities, and the proposed Climate and Environment Awareness Project.' },
   { file: 'projects/youth-opportunities', nav: 'our-work', h1: 'Youth Opportunities', scene: 'opportunities', crumb: ['/projects', 'Projects'],
-    intro: 'A free online platform where young people find scholarships, fellowships, internships, jobs, grants and trainings.',
-    title: 'Youth Opportunities | YIFO', desc: 'Youth Opportunities by YIFO helps young people find scholarships, fellowships, internships, jobs, grants and trainings, with deadlines in one place.' },
+    intro: 'Scholarships, fellowships, internships, jobs, grants and trainings for young people.',
+    title: 'Youth Opportunities | YIFO', desc: "Scholarships, fellowships, internships, jobs, grants and trainings for young people, by YIFO." },
   { file: 'projects/climate-environment-awareness', nav: 'our-work', h1: 'Climate and Environment Awareness Project', scene: 'climate', crumb: ['/projects', 'Projects'],
-    intro: 'A proposed project to help communities in Gogrial East County understand and respond to a changing climate.',
-    title: 'Climate and Environment Awareness Project | YIFO', desc: "YIFO's proposed climate and environment awareness project for Gogrial East County, Warrap State. Subject to funding and approval." },
+    intro: 'Climate awareness and environmental stewardship in Gogrial East County, Warrap State.',
+    title: 'Climate and Environment Awareness Project | YIFO', desc: "A proposed YIFO project on climate awareness, environmental stewardship and resilient livelihoods in Gogrial East County, Warrap State." },
   { file: 'impact', nav: 'our-work', h1: 'Impact', scene: 'seedling',
-    intro: 'How we find out whether our work is making a difference, and how we share what we learn.',
-    title: 'Impact | YIFO', desc: 'What YIFO measures, how we gather feedback from participants, and how we report results.' },
+    intro: 'Evidence, accountability and learning.',
+    title: 'Impact | YIFO', desc: "Evidence, accountability and learning across YIFO's work with young people, farmers and communities." },
   { file: 'activities', nav: 'activities', h1: 'Activities', scene: 'community',
-    intro: 'Dated updates from our projects: what we did, where, and who took part.',
-    title: 'Activities and field updates | YIFO', desc: 'Dated field updates from YIFO projects in South Sudan: trainings, community meetings, outreach and more.' },
+    intro: '',
+    title: 'Activities and field updates | YIFO', desc: "Trainings, community engagement and field activities by YIFO in South Sudan." },
   { file: 'stories', nav: 'stories', h1: 'Stories and news', scene: 'market',
-    intro: 'Longer reads about people, farming and ideas, along with news from the organization.',
+    intro: '',
     title: 'Stories and news | YIFO', desc: 'Stories and organization news from YIFO in South Sudan.' },
   { file: 'get-involved', nav: 'get-involved', h1: 'Get involved', scene: 'community',
-    intro: 'Give your time, your knowledge or your support. Here is where to start.',
+    intro: 'Your time, expertise and support strengthen youth-led development.',
     title: 'Get involved | YIFO', desc: 'Volunteer with YIFO, share your expertise, support our work or join a program.' },
   { file: 'resources', nav: 'resources', h1: 'Resources', scene: 'innovation',
-    intro: 'Documents, reports and learning materials, and how to ask us for them.',
-    title: 'Resources | YIFO', desc: 'YIFO organizational documents, reports and training materials, and how to request them.' },
+    intro: '',
+    title: 'Resources | YIFO', desc: "YIFO organizational documents, reports, training materials and research." },
   { file: 'contact', nav: 'contact', h1: 'Contact us', scene: 'field-rows',
-    intro: 'Ask a question, suggest a partnership or tell us about your community.',
+    intro: '',
     title: 'Contact | YIFO', desc: 'Contact Young Innovative Farmers Organization (YIFO) in Juba, South Sudan, by email or phone.' },
   { file: 'privacy', nav: '', priority: '0.3', title: 'Privacy Policy | YIFO', desc: 'How Young Innovative Farmers Organization collects, uses and protects information shared through this website.' },
   { file: 'terms', nav: '', priority: '0.3', title: 'Terms of Website Use | YIFO', desc: 'Terms that apply to your use of the Young Innovative Farmers Organization website.' },
@@ -169,26 +169,22 @@ const item = (p, h = 'h3') => `<li class="log-item" data-project="${p.project ||
   ${p.cover ? `<img class="log-photo" src="${p.cover.small}" alt="" width="640" height="${Math.round(640 * p.cover.h / p.cover.w)}" loading="lazy">` : ''}
 </li>`;
 const list = (posts, h) => `<ul class="log">${posts.map(p => item(p, h)).join('\n')}</ul>`;
-const empty = (title, text, link, label) => `<div class="empty"><h3>${title}</h3><p>${text}</p><a class="link" href="${link}">${label}</a></div>`;
+const section = (title, content) => `<section class="section alt"><div class="container"><div class="section-head"><h2>${title}</h2></div>${content}</div></section>`;
 
+// Sections with nothing in them are left out of the page.
 const components = {
-  'latest-activities': arg => {
-    const a = activities.slice(0, +arg || 3);
-    return a.length ? list(a) + '<p class="after-list"><a class="link" href="/activities">See all activities</a></p>'
-      : empty('Follow our work as it happens', 'Each training, community meeting and field visit gets its own update here, with the date, the place and photos from the day.', '/projects', 'See our projects');
-  },
+  'latest-activities': n => activities.length ? section('Latest activities', list(activities.slice(0, +n || 3)) + '<p class="after-list"><a class="link" href="/activities">All activities</a></p>') : '',
   'project-activities': slug => {
     const a = activities.filter(p => p.project === slug);
-    return a.length ? list(a.slice(0, 5)) + (a.length > 5 ? `<p class="after-list"><a class="link" href="/activities?project=${slug}">See all ${a.length} updates from this project</a></p>` : '')
-      : empty('No field updates from this project yet', 'Updates are posted here after each activity, with the date, the place and what happened.', '/activities', 'Go to all activities');
+    return a.length ? section('Project activities', list(a.slice(0, 5)) + (a.length > 5 ? `<p class="after-list"><a class="link" href="/activities?project=${slug}">All project activities</a></p>` : '')) : '';
   },
   'all-activities': () => {
-    if (!activities.length) return empty('The first update will appear here', 'We post after each activity takes place: a training, a community meeting, a field visit. Until then, you can read about the projects these updates will come from.', '/projects', 'See our projects');
+    if (!activities.length) return read('body/activities-empty.html');
     const used = [...new Set(activities.map(p => p.project || 'general'))];
-    const chips = used.length > 1 ? `<div class="filters" role="group" aria-label="Show activities from" data-filters hidden><button type="button" data-filter="all" aria-pressed="true">All activities</button>${used.map(u => `<button type="button" data-filter="${u}" aria-pressed="false">${esc(PROJECTS[u] || 'Other YIFO activities')}</button>`).join('')}</div>` : '';
-    return `${chips}<div data-log>${list(activities, 'h2')}</div><p class="after-list" data-count role="status"></p><button type="button" class="btn btn-line" data-more hidden>Show older activities</button>`;
+    const chips = used.length > 1 ? `<div class="filters" role="group" aria-label="Filter by project" data-filters hidden><button type="button" data-filter="all" aria-pressed="true">All</button>${used.map(u => `<button type="button" data-filter="${u}" aria-pressed="false">${esc(PROJECTS[u] || 'Other activities')}</button>`).join('')}</div>` : '';
+    return `<section class="section"><div class="container">${chips}<div data-log>${list(activities, 'h2')}</div><p class="after-list" data-count role="status"></p><button type="button" class="btn btn-line" data-more hidden>Load more</button></div></section>`;
   },
-  'all-stories': () => stories.length ? list(stories, 'h2') : '',
+  'all-stories': () => stories.length ? `<section class="section"><div class="container">${list(stories, 'h2')}</div></section>` : '',
 };
 
 /* ---------- Page assembly ---------- */
@@ -198,7 +194,7 @@ const urls = [];
 function pageHeader(p, url) {
   if (!p.h1) return '';
   const crumbs = [['/', 'Home'], ...(p.crumb ? [p.crumb] : [])].map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join('');
-  return `<div class="page-header"><div class="container"><div class="page-header-text"><nav aria-label="Breadcrumb"><ol class="crumbs">${crumbs}<li aria-current="page">${esc(p.h1)}</li></ol></nav><h1>${esc(p.h1)}</h1><p>${esc(p.intro)}</p></div>${p.scene ? `<img class="page-header-art" src="/assets/images/scenes/${p.scene}.svg" alt="" width="1200" height="800">` : ''}</div></div>`;
+  return `<div class="page-header"><div class="container"><div class="page-header-text"><nav aria-label="Breadcrumb"><ol class="crumbs">${crumbs}<li aria-current="page">${esc(p.h1)}</li></ol></nav><h1>${esc(p.h1)}</h1>${p.intro ? `<p>${esc(p.intro)}</p>` : ''}</div>${p.scene ? `<img class="page-header-art" src="/assets/images/scenes/${p.scene}.svg" alt="" width="1200" height="800">` : ''}</div></div>`;
 }
 
 function render(p, body, url) {
@@ -220,12 +216,12 @@ function article(p, i, all) {
   const newer = all[i - 1], older = all[i + 1], isAct = p.folder === 'activities';
   const share = encodeURIComponent(SITE + p.url);
   const facts = [['Date', `<time datetime="${p.iso}">${longDate(p.date)}</time>`], ['Location', p.location && esc(p.location)],
-    ['Project', p.project ? `<a href="/projects/${p.project}">${esc(p.projectName)}</a>` : ''], ['Who took part', p.participants && esc(p.participants)], ['Written by', p.author && esc(p.author)]].filter(f => f[1]);
+    ['Project', p.project ? `<a href="/projects/${p.project}">${esc(p.projectName)}</a>` : ''], ['Participants', p.participants && esc(p.participants)], ['Author', p.author && esc(p.author)]].filter(f => f[1]);
   return `<article class="post"><div class="container post-head"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/${p.folder}">${isAct ? 'Activities' : 'Stories and news'}</a></li></ol></nav><h1>${esc(p.title)}</h1><p class="post-summary">${esc(p.summary)}</p></div>
 ${p.cover ? `<div class="container"><img class="post-cover" src="${p.cover.src}" srcset="${p.cover.small} 640w, ${p.cover.src} ${p.cover.w}w" sizes="(max-width:1200px) 100vw, 1160px" width="${p.cover.w}" height="${p.cover.h}" alt="${esc(p.cover_description)}"></div>` : ''}
 <div class="container post-grid"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="prose">${p.html}
-<div class="share"><span>Share this update</span><a href="https://wa.me/?text=${encodeURIComponent(p.title + ' ')}${share}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${share}" target="_blank" rel="noopener">Facebook</a></div></div></div></article>
-${newer || older ? `<nav class="container post-nav" aria-label="More updates">${older ? `<a href="${older.url}"><span>Earlier</span>${esc(older.title)}</a>` : '<span></span>'}${newer ? `<a class="next" href="${newer.url}"><span>Later</span>${esc(newer.title)}</a>` : ''}</nav>` : ''}`;
+<div class="share"><span>Share</span><a href="https://wa.me/?text=${encodeURIComponent(p.title + ' ')}${share}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${share}" target="_blank" rel="noopener">Facebook</a></div></div></div></article>
+${newer || older ? `<nav class="container post-nav" aria-label="More updates">${older ? `<a href="${older.url}"><span>Previous</span>${esc(older.title)}</a>` : '<span></span>'}${newer ? `<a class="next" href="${newer.url}"><span>Next</span>${esc(newer.title)}</a>` : ''}</nav>` : ''}`;
 }
 
 rmSync(DIST, { recursive: true, force: true });

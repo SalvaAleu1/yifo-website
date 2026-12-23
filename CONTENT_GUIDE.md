@@ -67,9 +67,23 @@ To add a project: create its page in `body/projects/`, add it to `PROJECTS` and 
 
 The drawings in `assets/images/scenes/` stand in until YIFO has its own photographs.
 
+## Writing for the website
+
+- Write as the organization: state what YIFO does. Do not describe the page, explain how a button works or announce what is missing.
+- Keep it short and factual. A heading and one sentence are often enough.
+- A section with no content stays off the page until there is something to show.
+
 ## Before you publish
 
 - Get permission before showing someone's face, name or words. For children, get it from a parent or guardian.
 - Publish a number only if you have the record behind it.
 - Say clearly when something is planned and not yet done or funded.
 - Name a partner only after the partnership is confirmed.
+
+## Adding a community quote
+
+Once the person has agreed, add this to the "Community voices" section of `body/impact.html`:
+
+```html
+<blockquote class="statement">Their exact words.</blockquote><p>Name, place, activity, year</p>
+```
