@@ -1,7 +1,7 @@
 // Builds the YIFO website into dist/.
 //   body/      page content          partials/  shared head, header, footer
-//   content/   activities, stories and their photos (see CONTENT_GUIDE.md)
-import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync, cpSync } from 'node:fs';
+//   content/   activities, stories, reports and their photos (see CONTENT_GUIDE.md)
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync, cpSync, statSync } from 'node:fs';
 import { join, dirname, parse } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -61,6 +61,9 @@ const PAGES = [
   { file: 'resources', nav: 'resources', h1: 'Resources', scene: 'innovation',
     intro: '',
     title: 'Resources | YIFO', desc: "YIFO organizational documents, reports, training materials and research." },
+  { file: 'reports', nav: 'resources', h1: 'Reports', scene: 'field-rows', crumb: ['/resources', 'Resources'],
+    intro: "YIFO’s work, governance and finances, year by year.",
+    title: 'Reports | YIFO', desc: 'Annual reports of Young Innovative Farmers Organization (YIFO), South Sudan.' },
   { file: 'contact', nav: 'contact', h1: 'Contact us', scene: 'field-rows',
     intro: '',
     title: 'Contact | YIFO', desc: 'Contact Young Innovative Farmers Organization (YIFO) in Juba, South Sudan, by email or phone.' },
@@ -162,6 +165,30 @@ async function load(folder) {
   return posts.sort((a, b) => b.date - a.date || b.slug.localeCompare(a.slug));
 }
 
+/* ---------- Reports: a report appears once its PDF is in content/reports/ ---------- */
+async function loadReports() {
+  const dir = join(CONTENT, 'reports'), out = [];
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter(f => f.endsWith('.md') && !f.startsWith('_'))) {
+    const where = `content/reports/${f}`, d = {};
+    const m = readFileSync(join(dir, f), 'utf8').replace(/^\uFEFF/, '').replace(/\r/g, '').match(/^---\n([\s\S]*?)\n---/);
+    if (!m) fail(where, 'The file must start with the details block between two lines of ---');
+    for (const line of m[1].split('\n')) { const i = line.indexOf(':'); if (i > 0) d[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim(); }
+    if (d.draft === 'yes' || d.draft === 'true') continue;
+    for (const k of ['title', 'summary', 'file']) if (!d[k]) fail(where, `Add a ${k}.`);
+    const date = new Date(`${d.date}T00:00:00Z`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date || '') || isNaN(date)) fail(where, 'The date must be written like this: 2026-12-31');
+    const src = join(dir, d.file);
+    if (!existsSync(src)) { console.log(`Not shown yet: "${d.title}" is waiting for content/reports/${d.file}`); continue; }
+    const name = parse(d.file).name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+    mkdirSync(join(DIST, 'reports'), { recursive: true });
+    cpSync(src, join(DIST, 'reports', name));
+    const cover = d.cover && existsSync(join(CONTENT, 'photos', d.cover)) ? await photo(d.cover, where) : null;
+    out.push({ ...d, date, iso: d.date, url: `/reports/${name}`, cover, mb: Math.max(0.1, statSync(src).size / 1048576).toFixed(1) });
+  }
+  return out.sort((a, b) => b.date - a.date);
+}
+
 /* ---------- Activity components ---------- */
 const item = (p, h = 'h3') => `<li class="log-item" data-project="${p.project || 'general'}">
   <time class="log-date" datetime="${p.iso}"><span class="log-day">${fmt(p.date, { day: 'numeric' })}</span><span>${fmt(p.date, { month: 'short', year: 'numeric' })}</span></time>
@@ -184,6 +211,9 @@ const components = {
     const chips = used.length > 1 ? `<div class="filters" role="group" aria-label="Filter by project" data-filters hidden><button type="button" data-filter="all" aria-pressed="true">All</button>${used.map(u => `<button type="button" data-filter="${u}" aria-pressed="false">${esc(PROJECTS[u] || 'Other activities')}</button>`).join('')}</div>` : '';
     return `<section class="section"><div class="container">${chips}<div data-log>${list(activities, 'h2')}</div><p class="after-list" data-count role="status"></p><button type="button" class="btn btn-line" data-more hidden>Load more</button></div></section>`;
   },
+  'all-reports': () => reports.length ? `<section class="section"><div class="container"><div class="section-head"><h2>Annual reports</h2></div>${reports.map(r => `<article class="report">${r.cover ? `<img src="${r.cover.small}" alt="Cover of the ${esc(r.title)}" width="${r.cover.w}" height="${r.cover.h}">` : ''}<div><h3>${esc(quotes(r.title))}</h3>${r.period ? `<p class="log-meta">${esc(r.period)}</p>` : ''}<p>${esc(quotes(r.summary))}</p><div class="actions"><a class="btn btn-gold" href="${r.url}" target="_blank" rel="noopener">Read the report</a><a class="btn btn-line" href="${r.url}" download>Download PDF (${r.mb} MB)</a></div></div></article>`).join('')}</div></section>` : '',
+  'reports-link': () => reports.length ? '<li><a href="/reports">Reports</a></li>' : '',
+  'reports-row': () => reports.length ? '<a href="/reports">Reports</a>' : 'Reports',
   'all-stories': () => stories.length ? `<section class="section"><div class="container">${list(stories, 'h2')}</div></section>` : '',
 };
 
@@ -201,11 +231,12 @@ function render(p, body, url) {
   const vars = { TITLE: esc(p.title), DESC: esc(p.desc), URL: SITE + (url === '/' ? '/' : url), OGTYPE: p.date ? 'article' : 'website',
     IMAGE: SITE + (p.cover ? p.cover.share : '/assets/images/share.jpg'), ROBOTS: p.noindex ? 'noindex' : 'index,follow,max-image-preview:large',
     IMAGEALT: esc(p.cover ? p.cover_description : 'Young Innovative Farmers Organization (YIFO)') };
-  const main = body.replace(/\{\{([a-z-]+)(?::([^}]*))?\}\}/g, (all, name, arg) => { if (!components[name]) throw new Error(`Unknown component ${all}`); return components[name](arg); });
+  const fill = s => s.replace(/\{\{([a-z-]+)(?::([^}]*))?\}\}/g, (all, name, arg) => { if (!components[name]) throw new Error(`Unknown component ${all}`); return components[name](arg); });
+  const main = fill(body);
   const nav = header.replace(new RegExp(`data-nav="${p.nav || '-'}"`, 'g'), '$& data-current');
   const here = nav.replaceAll(`href="${url}"`, m => `${m} aria-current="page"`);
   const ld = p.date ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.iso, description: p.summary, image: vars.IMAGE, author: { '@type': 'NGO', name: 'Young Innovative Farmers Organization' } }).replace(/</g, '\\u003c')}</script>\n` : '';
-  const html = head.replace(/\{\{([A-Z]+)\}\}/g, (_, k) => vars[k]).replace('</head>', () => ld + '</head>') + here + '<main id="main" tabindex="-1">' + pageHeader(p, url) + main + '</main>' + footer.replace('{{YEAR}}', new Date().getUTCFullYear());
+  const html = head.replace(/\{\{([A-Z]+)\}\}/g, (_, k) => vars[k]).replace('</head>', () => ld + '</head>') + here + '<main id="main" tabindex="-1">' + pageHeader(p, url) + main + '</main>' + fill(footer).replace('{{YEAR}}', new Date().getUTCFullYear());
   const out = join(DIST, url === '/' ? 'index.html' : `${url.slice(1)}.html`);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
@@ -228,15 +259,17 @@ rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
 const activities = await load('activities');
 const stories = await load('stories');
+const reports = await loadReports();
 for (const d of ['assets', 'css', 'js']) cpSync(join(ROOT, d), join(DIST, d), { recursive: true });
 cpSync(join(ROOT, 'robots.txt'), join(DIST, 'robots.txt'));
 
 for (const p of PAGES) {
   // Legal pages carry their own <main> wrapper; the build supplies it for every page.
   const body = read('body', `${p.file}.html`).replace(/<\/?main[^>]*>/g, '');
-  render(p, body, p.url || `/${p.file}`);
+  // Search engines skip the reports page until it holds a report.
+  render(p.file === 'reports' && !reports.length ? { ...p, noindex: true } : p, body, p.url || `/${p.file}`);
 }
 for (const set of [activities, stories]) set.forEach((p, i) => render({ ...p, title: `${p.title} | YIFO`, desc: p.summary, nav: p.folder }, article(p, i, set), p.url));
 
 writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
-console.log(`Built ${PAGES.length} pages, ${activities.length} activities, ${stories.length} stories, ${photos.size} photos.`);
+console.log(`Built ${PAGES.length} pages, ${activities.length} activities, ${stories.length} stories, ${reports.length} reports, ${photos.size} photos.`);

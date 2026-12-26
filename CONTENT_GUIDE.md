@@ -49,6 +49,17 @@ Remove any line you do not need.
 
 The same steps, in the folder `content/stories`. `location` is optional there.
 
+## Publish a report
+
+The Reports page is at https://yifoss.org/reports. A report appears there once its PDF is uploaded, and links to the page then appear on Resources and in the footer.
+
+1. Upload the cover picture (PNG or JPG) to `content/photos`.
+2. Upload the PDF to `content/reports`.
+
+Both names must match the `file` and `cover` lines in the report's `.md` file in `content/reports`, including capital letters. For a new year, copy that `.md` file and change its details. The cover is optional.
+
+Upload a report only after the Board has approved it: everything here becomes public.
+
 ## If the site does not update
 
 A mistake in a file stops the update, and the live site stays as it was. Open the latest deployment in Vercel: the message names the file and says what to fix. The usual causes are a photo name spelled differently (capital letters count) or a date in the wrong form.
